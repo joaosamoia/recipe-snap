@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="./image-slot.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+  .rs-scroll{overflow-y:auto;scrollbar-width:none}
+  .rs-scroll::-webkit-scrollbar{display:none}
+  .rs-tap{cursor:pointer;user-select:none;transition:transform .12s ease, background .15s ease, opacity .15s ease}
+  .rs-tap:active{transform:scale(.97)}
+  @keyframes rs-spin{to{transform:rotate(360deg)}}
+  @keyframes rs-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes rs-bar{0%{left:-40%}100%{left:100%}}
+  @keyframes rs-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  image-slot{--is-bg:#F0E9DF}
+</style>
+</helmet>
+<div style="min-height:100vh;width:100%;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:radial-gradient(120% 120% at 50% 0%, #F2ECE2 0%, #E7DECF 100%);font-family:-apple-system,'SF Pro Display',system-ui,sans-serif">
+  <div style="position:relative;width:390px;height:844px;background:#0A0A0A;border-radius:56px;padding:12px;box-shadow:0 40px 90px -20px rgba(60,40,20,.45), inset 0 0 3px 1px rgba(255,255,255,.15)">
+    <div style="position:relative;width:366px;height:820px;border-radius:46px;overflow:hidden;background:#F7F4EF;color:#1A1712">
+      <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:33px;background:#0A0A0A;border-radius:20px;z-index:60"></div>
+
+      <!-- ============ HOME / LIBRARY ============ -->
+      <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px;color:#1A1712">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="16" height="11" viewBox="0 0 16 11" fill="none"><path d="M8 10.2 1 3.4a9.5 9.5 0 0 1 14 0L8 10.2Z" stroke="#1A1712" stroke-width="1.4" fill="#1A1712" fill-opacity=".15"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/><rect x="23.5" y="4" width="1.6" height="4" rx="1" fill="#1A1712" opacity=".4"/></svg></span>
+        </div>
+        <div class="rs-scroll" style="flex:1;padding:6px 22px 20px">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-top:6px">
+            <div>
+              <div style="font-size:13px;color:#8C8578;font-weight:600;letter-spacing:.2px">Good evening, Sam</div>
+              <div style="font-size:28px;font-weight:800;letter-spacing:-.6px;margin-top:2px">My Recipes</div>
+            </div>
+            <div class="rs-tap" onClick="{{ goImport }}" style="width:42px;height:42px;border-radius:14px;background:#17130E;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          </div>
+
+          <div class="rs-tap" onClick="{{ goImport }}" style="margin-top:18px;background:linear-gradient(135deg,#1E1913 0%,#2C241A 100%);border-radius:22px;padding:18px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px -10px rgba(30,20,10,.5)">
+            <div style="width:46px;height:46px;border-radius:14px;background:rgba(242,106,27,.18);display:flex;align-items:center;justify-content:center;flex:0 0 46px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="#F7A46B" stroke-width="1.6"/><circle cx="12" cy="13" r="3.4" stroke="#F26A1B" stroke-width="1.8"/></svg></div>
+            <div style="flex:1">
+              <div style="color:#fff;font-weight:700;font-size:15.5px">Snap or paste a recipe</div>
+              <div style="color:#B9AE9C;font-size:12.5px;margin-top:2px">Link, screenshot or photo → clean card</div>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3l6 6-6 6" stroke="#F26A1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:20px;overflow-x:auto;scrollbar-width:none">
+            <div style="flex:0 0 auto;padding:9px 15px;border-radius:100px;background:#17130E;color:#fff;font-size:13px;font-weight:600">All</div>
+            <div style="flex:0 0 auto;padding:9px 15px;border-radius:100px;background:#fff;color:#5A544B;font-size:13px;font-weight:600;border:1px solid #ECE7DF">Recently added</div>
+            <div style="flex:0 0 auto;padding:9px 15px;border-radius:100px;background:#fff;color:#5A544B;font-size:13px;font-weight:600;border:1px solid #ECE7DF">Favorites</div>
+            <div style="flex:0 0 auto;padding:9px 15px;border-radius:100px;background:#fff;color:#5A544B;font-size:13px;font-weight:600;border:1px solid #ECE7DF">Want to try</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px">
+            <div class="rs-tap" onClick="{{ goDetail }}" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -12px rgba(40,28,14,.18)">
+              <div style="position:relative;height:112px"><image-slot id="rs-home-1" shape="rect" placeholder="Salmon dish"></image-slot><div style="position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.2-9C1.3 8.6 3 5 6.4 5c2 0 3 1.2 3.6 2.2C10.6 6.2 11.6 5 13.6 5 17 5 18.7 8.6 17.2 12 15 16.4 12 21 12 21Z" fill="#F26A1B"/></svg></div></div>
+              <div style="padding:10px 12px 13px"><div style="font-weight:700;font-size:13.5px;line-height:1.25">Creamy Tuscan Salmon</div><div style="display:flex;align-items:center;gap:5px;margin-top:7px;color:#9A9184;font-size:11px;font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B7AE9F" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#B7AE9F" stroke-width="2" stroke-linecap="round"/></svg>30 min · 8 items</div></div>
+            </div>
+            <div class="rs-tap" onClick="{{ goDetail }}" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -12px rgba(40,28,14,.18)">
+              <div style="position:relative;height:112px"><image-slot id="rs-home-2" shape="rect" placeholder="Ramen bowl"></image-slot></div>
+              <div style="padding:10px 12px 13px"><div style="font-weight:700;font-size:13.5px;line-height:1.25">Weeknight Miso Ramen</div><div style="display:flex;align-items:center;gap:5px;margin-top:7px;color:#9A9184;font-size:11px;font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B7AE9F" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#B7AE9F" stroke-width="2" stroke-linecap="round"/></svg>45 min · 12 items</div></div>
+            </div>
+            <div class="rs-tap" onClick="{{ goDetail }}" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -12px rgba(40,28,14,.18)">
+              <div style="position:relative;height:112px"><image-slot id="rs-home-3" shape="rect" placeholder="Overnight oats"></image-slot></div>
+              <div style="padding:10px 12px 13px"><div style="font-weight:700;font-size:13.5px;line-height:1.25">Berry Overnight Oats</div><div style="display:flex;align-items:center;gap:5px;margin-top:7px;color:#9A9184;font-size:11px;font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B7AE9F" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#B7AE9F" stroke-width="2" stroke-linecap="round"/></svg>5 min · 6 items</div></div>
+            </div>
+            <div class="rs-tap" onClick="{{ goDetail }}" style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px -12px rgba(40,28,14,.18)">
+              <div style="position:relative;height:112px"><image-slot id="rs-home-4" shape="rect" placeholder="Sheet-pan chicken"></image-slot></div>
+              <div style="padding:10px 12px 13px"><div style="font-weight:700;font-size:13.5px;line-height:1.25">Sheet-Pan Harissa Chicken</div><div style="display:flex;align-items:center;gap:5px;margin-top:7px;color:#9A9184;font-size:11px;font-weight:600"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B7AE9F" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#B7AE9F" stroke-width="2" stroke-linecap="round"/></svg>40 min · 10 items</div></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:0 0 84px;background:rgba(247,244,239,.9);backdrop-filter:blur(12px);border-top:1px solid #ECE7DF;display:flex;align-items:flex-start;justify-content:space-around;padding:12px 20px 0">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#17130E"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" fill="#17130E"/></svg><span style="font-size:10px;font-weight:700">Home</span></div>
+          <div class="rs-tap" onClick="{{ goPaywall }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#B0A797"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#B0A797" stroke-width="2"/><path d="m20 20-4-4" stroke="#B0A797" stroke-width="2" stroke-linecap="round"/></svg><span style="font-size:10px;font-weight:600">Search</span></div>
+          <div class="rs-tap" onClick="{{ goImport }}" style="width:52px;height:52px;border-radius:18px;background:#F26A1B;display:flex;align-items:center;justify-content:center;margin-top:-4px;box-shadow:0 10px 22px -6px rgba(242,106,27,.6)"><svg width="24" height="24" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <div class="rs-tap" onClick="{{ goShopping }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#B0A797"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6h16l-1.5 10.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 6Z" stroke="#B0A797" stroke-width="2" stroke-linejoin="round"/><path d="M8 6a4 4 0 0 1 8 0" stroke="#B0A797" stroke-width="2"/></svg><span style="font-size:10px;font-weight:600">List</span></div>
+          <div class="rs-tap" onClick="{{ goPaywall }}" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#B0A797"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="#B0A797" stroke-width="2"/><path d="M4 20c0-3.3 3.6-5 8-5s8 1.7 8 5" stroke="#B0A797" stroke-width="2" stroke-linecap="round"/></svg><span style="font-size:10px;font-weight:600">Profile</span></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ IMPORT HUB ============ -->
+      <sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/></svg></span>
+        </div>
+        <div class="rs-scroll" style="flex:1;padding:2px 24px 28px">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <div class="rs-tap" onClick="{{ goHome }}" style="width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #ECE7DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#1A1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          </div>
+          <div style="font-size:27px;font-weight:800;letter-spacing:-.6px;margin-top:16px">Add a recipe</div>
+          <div style="color:#8C8578;font-size:14px;margin-top:5px;line-height:1.4">Bring it in from anywhere — we'll turn it into a clean card.</div>
+
+          <div class="rs-tap" onClick="{{ goPaste }}" style="margin-top:22px;background:#fff;border-radius:20px;padding:17px;display:flex;align-items:center;gap:15px;box-shadow:0 8px 22px -14px rgba(40,28,14,.3)">
+            <div style="width:48px;height:48px;border-radius:15px;background:#FDEEE2;display:flex;align-items:center;justify-content:center;flex:0 0 48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M8.5 12.5 6 15a3 3 0 0 0 4.2 4.2l2.5-2.5M15.5 11.5 18 9a3 3 0 0 0-4.2-4.2L11.3 7.3" stroke="#F26A1B" stroke-width="1.9" stroke-linecap="round"/></svg></div>
+            <div style="flex:1"><div style="font-weight:700;font-size:15.5px">Paste a link</div><div style="color:#9A9184;font-size:12.5px;margin-top:2px">From any recipe website or post</div></div>
+            <div style="padding:4px 9px;border-radius:100px;background:#FDEEE2;color:#F26A1B;font-size:10.5px;font-weight:800;letter-spacing:.3px">POPULAR</div>
+          </div>
+
+          <div class="rs-tap" onClick="{{ goScan }}" style="margin-top:12px;background:#fff;border-radius:20px;padding:17px;display:flex;align-items:center;gap:15px;box-shadow:0 8px 22px -14px rgba(40,28,14,.3)">
+            <div style="width:48px;height:48px;border-radius:15px;background:#EDEBE4;display:flex;align-items:center;justify-content:center;flex:0 0 48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="#1A1712" stroke-width="1.7"/><circle cx="12" cy="13" r="3.4" stroke="#1A1712" stroke-width="1.9"/></svg></div>
+            <div style="flex:1"><div style="font-weight:700;font-size:15.5px">Take a photo</div><div style="color:#9A9184;font-size:12.5px;margin-top:2px">Snap a cookbook or handwritten card</div></div>
+          </div>
+
+          <div class="rs-tap" onClick="{{ goScan }}" style="margin-top:12px;background:#fff;border-radius:20px;padding:17px;display:flex;align-items:center;gap:15px;box-shadow:0 8px 22px -14px rgba(40,28,14,.3)">
+            <div style="width:48px;height:48px;border-radius:15px;background:#EDEBE4;display:flex;align-items:center;justify-content:center;flex:0 0 48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#1A1712" stroke-width="1.7"/><circle cx="8.5" cy="9.5" r="1.8" fill="#1A1712"/><path d="m4 18 5-4.5 4 3 3-2.5 4 3.5" stroke="#1A1712" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+            <div style="flex:1"><div style="font-weight:700;font-size:15.5px">From photos / screenshot</div><div style="color:#9A9184;font-size:12.5px;margin-top:2px">Pick a screenshot from your library</div></div>
+          </div>
+
+          <div class="rs-tap" onClick="{{ goPaste }}" style="margin-top:12px;background:#fff;border-radius:20px;padding:17px;display:flex;align-items:center;gap:15px;box-shadow:0 8px 22px -14px rgba(40,28,14,.3)">
+            <div style="width:48px;height:48px;border-radius:15px;background:#EDEBE4;display:flex;align-items:center;justify-content:center;flex:0 0 48px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 3h12v18l-6-3-6 3V3Z" stroke="#1A1712" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8h6M9 12h4" stroke="#1A1712" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <div style="flex:1"><div style="font-weight:700;font-size:15.5px">Paste text</div><div style="color:#9A9184;font-size:12.5px;margin-top:2px">From Notes, WhatsApp or email</div></div>
+          </div>
+
+          <div style="margin-top:22px;background:#FBF3E9;border:1px dashed #EAD9C4;border-radius:16px;padding:14px 16px;display:flex;gap:11px;align-items:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3Z" stroke="#C99A5B" stroke-width="1.8"/><path d="M9.5 21h5" stroke="#C99A5B" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <div style="font-size:12.5px;color:#9C7B47;line-height:1.4"><b style="color:#7A5E32">Tip:</b> Share to RecipeSnap straight from Safari or Instagram.</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ PASTE LINK ============ -->
+      <sc-if value="{{ isPaste }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/></svg></span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;padding:2px 24px 24px">
+          <div class="rs-tap" onClick="{{ goImport }}" style="width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #ECE7DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#1A1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div style="font-size:27px;font-weight:800;letter-spacing:-.6px;margin-top:16px">Paste a link</div>
+          <div style="color:#8C8578;font-size:14px;margin-top:5px;line-height:1.4">Drop in a recipe URL — we read the page and pull out the good bits.</div>
+
+          <div class="rs-tap" onClick="{{ fillPaste }}" style="margin-top:18px;background:#FDEEE2;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="4" rx="1.5" stroke="#F26A1B" stroke-width="1.8"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="#F26A1B" stroke-width="1.8"/></svg>
+            <div style="flex:1;font-size:13px;color:#B96A2E;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Paste “halfbakedharvest.com/creamy-…”</div>
+            <span style="font-size:12px;font-weight:800;color:#F26A1B">Paste</span>
+          </div>
+
+          <div style="margin-top:14px;background:#fff;border:1.5px solid {{ pasteBorder }};border-radius:16px;padding:15px 16px;min-height:96px;box-shadow:0 8px 22px -16px rgba(40,28,14,.3)">
+            <div style="font-size:11px;font-weight:700;color:#B0A797;letter-spacing:.4px">RECIPE URL</div>
+            <div style="margin-top:8px;font-size:15px;color:{{ pasteTextColor }};word-break:break-all;line-height:1.4">{{ pasteDisplay }}</div>
+          </div>
+
+          <div style="margin-top:20px;font-size:12px;font-weight:700;color:#B0A797;letter-spacing:.4px">RECENT</div>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#6E675C"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C6BDAD" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#C6BDAD" stroke-width="2" stroke-linecap="round"/></svg>seriouseats.com/miso-ramen</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:#6E675C"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#C6BDAD" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#C6BDAD" stroke-width="2" stroke-linecap="round"/></svg>bonappetit.com/harissa-chicken</div>
+          </div>
+
+          <div style="flex:1"></div>
+          <div class="rs-tap" onClick="{{ startParse }}" style="background:{{ importBtnBg }};border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 26px -12px rgba(20,15,10,.5)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="{{ importBtnFg }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span style="color:{{ importBtnFg }};font-weight:700;font-size:16px">Import recipe</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ SCAN / OCR ============ -->
+      <sc-if value="{{ isScan }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;background:#141210;color:#fff">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px;color:#fff">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#fff" opacity=".4"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#fff" stroke-opacity=".5" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#fff"/></svg></span>
+        </div>
+        <div style="padding:0 22px;display:flex;align-items:center;justify-content:space-between">
+          <div class="rs-tap" onClick="{{ goImport }}" style="width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div style="font-weight:700;font-size:15px">Scan recipe</div>
+          <div style="width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4c-4 0-6 3.5-8 8 2 4.5 4 8 8 8s6-3.5 8-8c-2-4.5-4-8-8-8Z" stroke="#F7C48C" stroke-width="1.6" opacity=".5"/><path d="M7 4v3M5.5 5.5h3" stroke="#F7C48C" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        </div>
+        <div style="flex:1;margin:18px 22px 0;border-radius:26px;position:relative;overflow:hidden;background:#242019">
+          <image-slot id="rs-scan" shape="rect" placeholder="Cookbook page photo"></image-slot>
+          <div style="position:absolute;inset:0;pointer-events:none">
+            <div style="position:absolute;top:26px;left:26px;width:34px;height:34px;border-top:3px solid #F26A1B;border-left:3px solid #F26A1B;border-radius:8px 0 0 0"></div>
+            <div style="position:absolute;top:26px;right:26px;width:34px;height:34px;border-top:3px solid #F26A1B;border-right:3px solid #F26A1B;border-radius:0 8px 0 0"></div>
+            <div style="position:absolute;bottom:26px;left:26px;width:34px;height:34px;border-bottom:3px solid #F26A1B;border-left:3px solid #F26A1B;border-radius:0 0 0 8px"></div>
+            <div style="position:absolute;bottom:26px;right:26px;width:34px;height:34px;border-bottom:3px solid #F26A1B;border-right:3px solid #F26A1B;border-radius:0 0 8px 0"></div>
+            <div style="position:absolute;left:26px;right:26px;top:50%;height:2px;background:linear-gradient(90deg,transparent,#F26A1B,transparent)"></div>
+          </div>
+          <div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(20,18,16,.7);backdrop-filter:blur(8px);padding:7px 14px;border-radius:100px;font-size:12px;font-weight:600;color:#F1E9DE;white-space:nowrap">Fit the recipe inside the frame</div>
+        </div>
+        <div style="flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-bottom:8px">
+          <div style="display:flex;align-items:center;gap:44px">
+            <div class="rs-tap" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#C7BFB2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#C7BFB2" stroke-width="1.7"/><path d="m4 18 5-4.5 4 3 3-2.5 4 3.5" stroke="#C7BFB2" stroke-width="1.7" stroke-linejoin="round"/></svg><span style="font-size:10.5px;font-weight:600">Library</span></div>
+            <div class="rs-tap" onClick="{{ startParse }}" style="width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);box-shadow:0 8px 24px rgba(0,0,0,.4)"></div>
+            <div class="rs-tap" style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#C7BFB2"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 8h4V4M20 8h-4V4M4 16h4v4M20 16h-4v4" stroke="#C7BFB2" stroke-width="1.7" stroke-linecap="round"/></svg><span style="font-size:10.5px;font-weight:600">Multi-page</span></div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ PARSING ============ -->
+      <sc-if value="{{ isParsing }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center;padding:0 40px;background:linear-gradient(180deg,#FBF6EF 0%,#F4EDE2 100%)">
+        <div style="position:relative;width:118px;height:118px;display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:0;border-radius:50%;border:4px solid #EFE4D5"></div>
+          <div style="position:absolute;inset:0;border-radius:50%;border:4px solid transparent;border-top-color:#F26A1B;animation:rs-spin 1s linear infinite"></div>
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M4 7h3l1.5-2h7L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="#1A1712" stroke-width="1.5"/><circle cx="12" cy="13" r="3.4" stroke="#F26A1B" stroke-width="2"/></svg>
+        </div>
+        <div style="margin-top:34px;font-size:22px;font-weight:800;letter-spacing:-.4px;text-align:center">Reading your recipe</div>
+        <div style="margin-top:10px;font-size:15px;color:#8C8578;font-weight:600;min-height:22px;animation:rs-pulse 1.4s ease-in-out infinite;text-align:center">{{ parsingText }}</div>
+        <div style="margin-top:26px;width:220px;height:6px;border-radius:100px;background:#EAE0D2;position:relative;overflow:hidden">
+          <div style="position:absolute;top:0;width:40%;height:100%;border-radius:100px;background:#F26A1B;animation:rs-bar 1.3s ease-in-out infinite"></div>
+        </div>
+        <div class="rs-tap" onClick="{{ goPaste }}" style="margin-top:40px;font-size:14px;font-weight:700;color:#8C8578">Cancel</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ IMPORT REVIEW ============ -->
+      <sc-if value="{{ isReview }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/></svg></span>
+        </div>
+        <div style="padding:0 22px 4px;display:flex;align-items:center;justify-content:space-between">
+          <div class="rs-tap" onClick="{{ goPaste }}" style="font-size:15px;font-weight:600;color:#8C8578">Cancel</div>
+          <div style="font-weight:700;font-size:16px">Review</div>
+          <div style="width:44px"></div>
+        </div>
+        <div class="rs-scroll" style="flex:1;padding:8px 20px 20px">
+          <div style="background:#EAF6EC;border:1px solid #CFEBD3;border-radius:14px;padding:11px 14px;display:flex;gap:9px;align-items:center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3E9D57" stroke-width="2"/><path d="m8 12 3 3 5-6" stroke="#3E9D57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div style="font-size:12.5px;color:#2F7A43;font-weight:600;line-height:1.35">Recipe extracted. We flagged <b>1 item</b> to double-check.</div>
+          </div>
+
+          <div style="margin-top:16px;position:relative;height:150px;border-radius:18px;overflow:hidden"><image-slot id="rs-review-cover" shape="rect" placeholder="Cover photo (from source)"></image-slot><div style="position:absolute;bottom:10px;right:10px;background:rgba(20,18,16,.72);backdrop-filter:blur(6px);color:#fff;font-size:11px;font-weight:600;padding:6px 11px;border-radius:100px;display:flex;gap:6px;align-items:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="#fff" stroke-width="2"/><path d="m4 18 5-4.5 4 3 3-2.5 4 3.5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>Change cover</div></div>
+
+          <div style="margin-top:16px;font-size:11px;font-weight:700;color:#B0A797;letter-spacing:.4px">TITLE</div>
+          <div style="margin-top:7px;background:#fff;border:1px solid #ECE7DF;border-radius:13px;padding:13px 15px;font-size:18px;font-weight:800;letter-spacing:-.3px">Creamy Tuscan Salmon</div>
+          <div style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#9A9184"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M8.5 12.5 6 15a3 3 0 0 0 4.2 4.2l2.5-2.5M15.5 11.5 18 9a3 3 0 0 0-4.2-4.2L11.3 7.3" stroke="#B0A797" stroke-width="1.9" stroke-linecap="round"/></svg>From halfbakedharvest.com · Tieghan Gerard</div>
+
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
+            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ECE7DF;border-radius:100px;padding:9px 13px;font-size:12.5px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B0A797" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#B0A797" stroke-width="2" stroke-linecap="round"/></svg>30 min</div>
+            <div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #ECE7DF;border-radius:100px;padding:9px 13px;font-size:12.5px;font-weight:700"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3" stroke="#B0A797" stroke-width="2"/><path d="M3 19c0-2.8 2.7-4 6-4s6 1.2 6 4" stroke="#B0A797" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="8" r="2.4" stroke="#B0A797" stroke-width="2"/></svg>4 servings</div>
+            <div style="background:#fff;border:1px solid #ECE7DF;border-radius:100px;padding:9px 13px;font-size:12.5px;font-weight:700">Easy</div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;align-items:center;justify-content:space-between"><div style="font-size:16px;font-weight:800">Ingredients</div><div style="font-size:12.5px;color:#9A9184;font-weight:600">8 items</div></div>
+          <div style="margin-top:11px;background:#fff;border:1px solid #ECE7DF;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ reviewIngredients }}" as="ing" hint-placeholder-count="6">
+            <div style="display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid #F3EEE6">
+              <svg width="16" height="16" viewBox="0 0 24 24" style="flex:0 0 16px"><circle cx="8" cy="12" r="6" fill="none" stroke="#D8CFBF" stroke-width="2"/></svg>
+              <div style="flex:1;font-size:14px"><span style="font-weight:700">{{ ing.qty }} {{ ing.unit }}</span> <span style="color:#4A443B">{{ ing.item }}</span></div>
+              <sc-if value="{{ ing.flag }}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:4px;background:#FDF1DD;color:#B67A1E;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:100px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M12 4 2.5 20h19L12 4Z" stroke="#B67A1E" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="#B67A1E" stroke-width="2" stroke-linecap="round"/></svg>check</div></sc-if>
+            </div>
+            </sc-for>
+            <div style="padding:12px 15px;font-size:13.5px;font-weight:700;color:#F26A1B;display:flex;align-items:center;gap:7px"><svg width="15" height="15" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="#F26A1B" stroke-width="2.2" stroke-linecap="round"/></svg>Add ingredient</div>
+          </div>
+
+          <div style="margin-top:22px;font-size:16px;font-weight:800">Steps</div>
+          <div style="margin-top:11px;display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ reviewSteps }}" as="st" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #ECE7DF;border-radius:14px;padding:13px 15px;display:flex;gap:12px">
+              <div style="flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#17130E;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ st.n }}</div>
+              <div style="flex:1;font-size:13.5px;line-height:1.45;color:#3A342C">{{ st.text }}</div>
+            </div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top:22px;background:#F1EDE5;border-radius:14px;padding:5px;display:flex">
+            <div class="rs-tap" onClick="{{ setMetricTrue }}" style="flex:1;text-align:center;padding:9px;border-radius:10px;font-size:13px;font-weight:700;background:{{ metricOnBg }};color:{{ metricOnFg }}">Metric</div>
+            <div class="rs-tap" onClick="{{ setMetricFalse }}" style="flex:1;text-align:center;padding:9px;border-radius:10px;font-size:13px;font-weight:700;background:{{ imperialOnBg }};color:{{ imperialOnFg }}">Imperial</div>
+          </div>
+        </div>
+        <div style="flex:0 0 auto;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid #ECE7DF;background:#F7F4EF">
+          <div class="rs-tap" onClick="{{ saveRecipe }}" style="background:#17130E;border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 26px -12px rgba(20,15,10,.5)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M5 5h11l3 3v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8 5v4h6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+            <span style="color:#fff;font-weight:700;font-size:16px">Save to library</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ RECIPE DETAIL ============ -->
+      <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div class="rs-scroll" style="flex:1;position:relative">
+          <div style="position:relative;height:310px">
+            <image-slot id="rs-detail-hero" shape="rect" placeholder="Hero dish photo"></image-slot>
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.35) 0%,transparent 30%,transparent 62%,#F7F4EF 100%);pointer-events:none"></div>
+            <div style="position:absolute;top:54px;left:22px;right:22px;display:flex;align-items:center;justify-content:space-between">
+              <div class="rs-tap" onClick="{{ goHome }}" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#1A1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+              <div style="display:flex;gap:9px">
+                <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.2-9C1.3 8.6 3 5 6.4 5c2 0 3 1.2 3.6 2.2C10.6 6.2 11.6 5 13.6 5 17 5 18.7 8.6 17.2 12 15 16.4 12 21 12 21Z" fill="none" stroke="#1A1712" stroke-width="1.8"/></svg></div>
+                <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="5" cy="12" r="1.8" fill="#1A1712"/><circle cx="12" cy="12" r="1.8" fill="#1A1712"/><circle cx="19" cy="12" r="1.8" fill="#1A1712"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:-46px;position:relative;padding:0 22px 30px">
+            <div style="font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.15">Creamy Tuscan Salmon</div>
+            <div style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#9A9184;font-weight:600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 15 15 9M8.5 12.5 6 15a3 3 0 0 0 4.2 4.2l2.5-2.5M15.5 11.5 18 9a3 3 0 0 0-4.2-4.2L11.3 7.3" stroke="#B0A797" stroke-width="1.9" stroke-linecap="round"/></svg>halfbakedharvest.com</div>
+
+            <div style="margin-top:16px;background:#fff;border:1px solid #ECE7DF;border-radius:18px;padding:14px 8px;display:flex;box-shadow:0 8px 22px -16px rgba(40,28,14,.3)">
+              <div style="flex:1;text-align:center;border-right:1px solid #F0EBE3"><div style="font-size:16px;font-weight:800">30<span style="font-size:11px;color:#9A9184"> min</span></div><div style="font-size:11px;color:#9A9184;margin-top:2px;font-weight:600">Total</div></div>
+              <div style="flex:1;text-align:center;border-right:1px solid #F0EBE3"><div style="font-size:16px;font-weight:800">{{ servingCount }}</div><div style="font-size:11px;color:#9A9184;margin-top:2px;font-weight:600">Servings</div></div>
+              <div style="flex:1;text-align:center"><div style="font-size:16px;font-weight:800">Easy</div><div style="font-size:11px;color:#9A9184;margin-top:2px;font-weight:600">Level</div></div>
+            </div>
+
+            <div style="margin-top:20px;display:flex;align-items:center;justify-content:space-between">
+              <div style="font-size:16px;font-weight:800">Ingredients</div>
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="font-size:12px;color:#9A9184;font-weight:600">Serves</span>
+                <div style="background:#F1EDE5;border-radius:100px;padding:3px;display:flex">
+                  <div class="rs-tap" onClick="{{ setScaleHalf }}" style="padding:5px 11px;border-radius:100px;font-size:12px;font-weight:800;background:{{ s05bg }};color:{{ s05fg }}">½</div>
+                  <div class="rs-tap" onClick="{{ setScale1 }}" style="padding:5px 11px;border-radius:100px;font-size:12px;font-weight:800;background:{{ s1bg }};color:{{ s1fg }}">1×</div>
+                  <div class="rs-tap" onClick="{{ setScale2 }}" style="padding:5px 11px;border-radius:100px;font-size:12px;font-weight:800;background:{{ s2bg }};color:{{ s2fg }}">2×</div>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:8px;display:flex;justify-content:flex-end">
+              <div class="rs-tap" onClick="{{ toggleMetric }}" style="font-size:12px;font-weight:700;color:#F26A1B;display:flex;align-items:center;gap:5px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M7 7h11l-3-3M17 17H6l3 3" stroke="#F26A1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ unitLabel }}</div>
+            </div>
+            <div style="margin-top:8px;background:#fff;border:1px solid #ECE7DF;border-radius:16px;overflow:hidden">
+              <sc-for list="{{ detailIngredients }}" as="ing" hint-placeholder-count="8">
+              <div class="rs-tap" onClick="{{ ing.toggle }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #F3EEE6">
+                <div style="flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid {{ ing.boxBorder }};background:{{ ing.boxBg }};display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" style="opacity:{{ ing.checkOpacity }}"><path d="m5 12 4 4 10-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+                <div style="flex:1;font-size:14px;opacity:{{ ing.rowOpacity }};text-decoration:{{ ing.strike }}"><span style="font-weight:700">{{ ing.qty }} {{ ing.unit }}</span> <span style="color:#4A443B">{{ ing.item }}</span></div>
+              </div>
+              </sc-for>
+            </div>
+            <div class="rs-tap" onClick="{{ goShopping }}" style="margin-top:11px;background:#FDEEE2;border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:10px">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 6h16l-1.5 10.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 6Z" stroke="#F26A1B" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 6a4 4 0 0 1 8 0" stroke="#F26A1B" stroke-width="1.9"/></svg>
+              <div style="flex:1;font-size:14px;font-weight:700;color:#B96A2E">Add all to shopping list</div>
+              <svg width="16" height="16" viewBox="0 0 18 18"><path d="M6 3l6 6-6 6" stroke="#F26A1B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </div>
+
+            <div style="margin-top:22px;font-size:16px;font-weight:800">Steps</div>
+            <div style="margin-top:11px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ detailSteps }}" as="st" hint-placeholder-count="6">
+              <div style="background:#fff;border:1px solid #ECE7DF;border-radius:14px;padding:13px 15px;display:flex;gap:12px">
+                <div style="flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#F1EDE5;color:#7A7266;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ st.n }}</div>
+                <div style="flex:1;font-size:13.5px;line-height:1.45;color:#3A342C">{{ st.text }}</div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="flex:0 0 auto;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid #ECE7DF;background:#F7F4EF">
+          <div class="rs-tap" onClick="{{ startCook }}" style="background:#17130E;border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 12px 26px -12px rgba(20,15,10,.5)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M7 4v16l13-8L7 4Z" fill="#fff"/></svg>
+            <span style="color:#fff;font-weight:700;font-size:16px">Start cooking</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ COOK MODE ============ -->
+      <sc-if value="{{ isCook }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;background:#FBF7F1">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/></svg></span>
+        </div>
+        <div style="padding:0 22px;display:flex;align-items:center;justify-content:space-between">
+          <div class="rs-tap" onClick="{{ goDetail }}" style="width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #ECE7DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#1A1712" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+          <div style="font-weight:700;font-size:14px;color:#8C8578">Creamy Tuscan Salmon</div>
+          <div style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#3E9D57;background:#EAF6EC;padding:6px 10px;border-radius:100px"><span style="width:7px;height:7px;border-radius:50%;background:#3E9D57;display:inline-block"></span>Awake</div>
+        </div>
+        <div style="padding:16px 22px 0">
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;color:#8C8578"><span>Step {{ cookNum }} of {{ cookTotal }}</span><span>{{ cookPct }}%</span></div>
+          <div style="margin-top:8px;height:7px;border-radius:100px;background:#EAE0D2;overflow:hidden"><div style="height:100%;width:{{ cookBar }};background:#F26A1B;border-radius:100px;transition:width .35s ease"></div></div>
+        </div>
+        <div class="rs-scroll" style="flex:1;padding:22px 24px 10px;display:flex;flex-direction:column">
+          <div key="{{ cookNum }}" style="font-size:26px;font-weight:800;line-height:1.32;letter-spacing:-.4px;animation:rs-rise .3s ease">{{ cookText }}</div>
+          <sc-if value="{{ hasTimer }}" hint-placeholder-val="{{ false }}">
+          <div class="rs-tap" onClick="{{ toggleTimer }}" style="margin-top:22px;align-self:flex-start;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #F0D9C4;border-radius:14px;padding:12px 16px;box-shadow:0 8px 20px -14px rgba(242,106,27,.5)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="#F26A1B" stroke-width="1.9"/><path d="M12 9v4l2.5 2M9 3h6" stroke="#F26A1B" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <div><div style="font-size:16px;font-weight:800;color:#B96A2E;font-variant-numeric:tabular-nums">{{ timerDisplay }}</div><div style="font-size:11px;color:#C79A6E;font-weight:600">{{ timerLabel }}</div></div>
+          </div>
+          </sc-if>
+        </div>
+        <div style="flex:0 0 auto">
+          <div class="rs-tap" onClick="{{ peekIngredients }}" style="margin:0 22px;background:#F1EDE5;border-radius:14px 14px 0 0;padding:11px 16px;display:flex;align-items:center;gap:9px;border:1px solid #ECE7DF;border-bottom:none">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="#8C8578" stroke-width="2" stroke-linecap="round"/></svg>
+            <div style="flex:1;font-size:13px;font-weight:700;color:#6E675C">Ingredients reference</div>
+            <svg width="15" height="15" viewBox="0 0 24 24" style="transform:rotate({{ peekRot }});transition:transform .25s"><path d="M6 9l6 6 6-6" stroke="#8C8578" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+          </div>
+          <div style="max-height:{{ peekHeight }};overflow:hidden;transition:max-height .3s ease;margin:0 22px;background:#fff;border:1px solid #ECE7DF;border-radius:0 0 14px 14px">
+            <div class="rs-scroll" style="max-height:150px;overflow-y:auto">
+              <sc-for list="{{ detailIngredients }}" as="ing" hint-placeholder-count="8">
+              <div style="padding:9px 15px;font-size:13px;border-bottom:1px solid #F3EEE6"><span style="font-weight:700">{{ ing.qty }} {{ ing.unit }}</span> <span style="color:#4A443B">{{ ing.item }}</span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px 22px calc(env(safe-area-inset-bottom) + 14px)">
+            <div class="rs-tap" onClick="{{ cookBack }}" style="flex:0 0 56px;width:56px;height:56px;border-radius:100px;background:#fff;border:1px solid #E4DDD1;display:flex;align-items:center;justify-content:center;opacity:{{ backOpacity }}"><svg width="20" height="20" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#1A1712" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+            <div class="rs-tap" onClick="{{ cookNext }}" style="flex:1;height:56px;border-radius:100px;background:#17130E;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 26px -12px rgba(20,15,10,.5)"><span style="color:#fff;font-weight:700;font-size:16px">{{ cookNextLabel }}</span><svg width="19" height="19" viewBox="0 0 18 18"><path d="M6 3l6 6-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ COOK COMPLETE ============ -->
+      <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center;padding:0 34px;text-align:center;background:linear-gradient(180deg,#FBF6EF 0%,#F4EDE2 100%)">
+        <div style="width:96px;height:96px;border-radius:50%;background:#EAF6EC;display:flex;align-items:center;justify-content:center;animation:rs-rise .4s ease"><svg width="48" height="48" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#3E9D57" stroke-width="2"/><path d="m7.5 12 3 3 6-7" stroke="#3E9D57" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div style="margin-top:26px;font-size:26px;font-weight:800;letter-spacing:-.5px">Nicely done, chef</div>
+        <div style="margin-top:10px;font-size:15px;color:#8C8578;line-height:1.45">You cooked <b style="color:#1A1712">Creamy Tuscan Salmon</b>. Rate it and log a photo of your plate.</div>
+        <div style="margin-top:22px;display:flex;gap:8px">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#F26A1B"><path d="m12 3 2.6 5.6L20 9.3l-4 4 .9 5.7L12 16.3 7.1 19l.9-5.7-4-4 5.4-.7L12 3Z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#F26A1B"><path d="m12 3 2.6 5.6L20 9.3l-4 4 .9 5.7L12 16.3 7.1 19l.9-5.7-4-4 5.4-.7L12 3Z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#F26A1B"><path d="m12 3 2.6 5.6L20 9.3l-4 4 .9 5.7L12 16.3 7.1 19l.9-5.7-4-4 5.4-.7L12 3Z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#F26A1B"><path d="m12 3 2.6 5.6L20 9.3l-4 4 .9 5.7L12 16.3 7.1 19l.9-5.7-4-4 5.4-.7L12 3Z"/></svg>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m12 3 2.6 5.6L20 9.3l-4 4 .9 5.7L12 16.3 7.1 19l.9-5.7-4-4 5.4-.7L12 3Z" stroke="#E0C7AE" stroke-width="1.6"/></svg>
+        </div>
+        <div class="rs-tap" onClick="{{ goDetail }}" style="margin-top:34px;width:100%;background:#17130E;border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-weight:700;font-size:16px">Done</span></div>
+        <div class="rs-tap" onClick="{{ goHome }}" style="margin-top:14px;font-size:14px;font-weight:700;color:#8C8578">Back to library</div>
+      </div>
+      </sc-if>
+
+      <!-- ============ SHOPPING LIST ============ -->
+      <sc-if value="{{ isShopping }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#1A1712"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#1A1712"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#1A1712"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#1A1712" opacity=".3"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#1A1712" stroke-opacity=".4" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#1A1712"/></svg></span>
+        </div>
+        <div style="padding:0 22px;display:flex;align-items:center;justify-content:space-between">
+          <div class="rs-tap" onClick="{{ goDetail }}" style="width:40px;height:40px;border-radius:13px;background:#fff;border:1px solid #ECE7DF;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M11 4 6 9l5 5" stroke="#1A1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+          <div style="font-weight:700;font-size:16px">Shopping list</div>
+          <div style="width:40px"></div>
+        </div>
+        <div class="rs-scroll" style="flex:1;padding:14px 22px 20px">
+          <div style="background:#17130E;border-radius:18px;padding:16px 18px;color:#fff;display:flex;align-items:center;gap:14px">
+            <div style="position:relative;width:44px;height:44px"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#F26A1B" stroke-width="4" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="{{ shopDash }}" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset .3s"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800">{{ shopDone }}/{{ shopTotal }}</div></div>
+            <div style="flex:1"><div style="font-weight:700;font-size:15px">Tuscan Salmon night</div><div style="font-size:12.5px;color:#B9AE9C;margin-top:2px">{{ shopRemaining }} items left to grab</div></div>
+          </div>
+          <div style="margin-top:18px;font-size:12px;font-weight:700;color:#B0A797;letter-spacing:.4px">PRODUCE</div>
+          <div style="margin-top:9px;background:#fff;border:1px solid #ECE7DF;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ shopProduce }}" as="ing" hint-placeholder-count="3">
+            <div class="rs-tap" onClick="{{ ing.toggle }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #F3EEE6">
+              <div style="flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid {{ ing.boxBorder }};background:{{ ing.boxBg }};display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" style="opacity:{{ ing.checkOpacity }}"><path d="m5 12 4 4 10-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+              <div style="flex:1;font-size:14px;opacity:{{ ing.rowOpacity }};text-decoration:{{ ing.strike }}"><span style="font-weight:700">{{ ing.qty }} {{ ing.unit }}</span> <span style="color:#4A443B">{{ ing.item }}</span></div>
+            </div>
+            </sc-for>
+          </div>
+          <div style="margin-top:18px;font-size:12px;font-weight:700;color:#B0A797;letter-spacing:.4px">DAIRY & PANTRY</div>
+          <div style="margin-top:9px;background:#fff;border:1px solid #ECE7DF;border-radius:16px;overflow:hidden">
+            <sc-for list="{{ shopPantry }}" as="ing" hint-placeholder-count="5">
+            <div class="rs-tap" onClick="{{ ing.toggle }}" style="display:flex;align-items:center;gap:12px;padding:13px 15px;border-bottom:1px solid #F3EEE6">
+              <div style="flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid {{ ing.boxBorder }};background:{{ ing.boxBg }};display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" style="opacity:{{ ing.checkOpacity }}"><path d="m5 12 4 4 10-10" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+              <div style="flex:1;font-size:14px;opacity:{{ ing.rowOpacity }};text-decoration:{{ ing.strike }}"><span style="font-weight:700">{{ ing.qty }} {{ ing.unit }}</span> <span style="color:#4A443B">{{ ing.item }}</span></div>
+            </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="flex:0 0 auto;padding:12px 20px calc(env(safe-area-inset-bottom) + 14px);border-top:1px solid #ECE7DF;background:#F7F4EF">
+          <div class="rs-tap" onClick="{{ goHome }}" style="background:#17130E;border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-weight:700;font-size:16px">Done shopping</span></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ PAYWALL ============ -->
+      <sc-if value="{{ isPaywall }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-direction:column;height:100%;background:linear-gradient(180deg,#1E1913 0%,#2A2118 46%,#F7F4EF 46%)">
+        <div style="height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-weight:600;font-size:15px;color:#fff">
+          <span>9:41</span>
+          <span style="display:flex;align-items:center;gap:6px"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="4.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#fff" opacity=".4"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" stroke="#fff" stroke-opacity=".5" fill="none"/><rect x="3" y="3" width="16" height="6" rx="1.5" fill="#fff"/></svg></span>
+        </div>
+        <div class="rs-scroll" style="flex:1;display:flex;flex-direction:column;padding:0 26px 20px">
+          <div style="display:flex;justify-content:flex-end"><div class="rs-tap" onClick="{{ goHome }}" style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div></div>
+          <div style="margin-top:8px;align-self:center;display:flex;align-items:center;gap:7px;background:rgba(242,106,27,.2);border:1px solid rgba(242,106,27,.4);padding:7px 14px;border-radius:100px"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F7A46B"><path d="m12 2 2.9 6.3L22 9.2l-5 4.7 1.2 7L12 17.6 5.8 20.9 7 13.9l-5-4.7 7.1-.9L12 2Z"/></svg><span style="color:#F7C9A2;font-size:12px;font-weight:800;letter-spacing:.4px">RECIPESNAP PRO</span></div>
+          <div style="margin-top:18px;text-align:center;color:#fff;font-size:27px;font-weight:800;letter-spacing:-.6px;line-height:1.2">Save every recipe,<br>cook without limits</div>
+          <div style="margin-top:10px;text-align:center;color:#C7BBAA;font-size:14px;line-height:1.45">You've saved <b style="color:#fff">3 of 5 free recipes</b>. Go Pro for unlimited imports.</div>
+
+          <div style="margin-top:26px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)">
+            <div style="display:flex;flex-direction:column;gap:15px">
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:#FDEEE2;display:flex;align-items:center;justify-content:center;flex:0 0 30px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 7 9 18l-5-5" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:14px;font-weight:600;color:#2A251E">Unlimited recipe saves &amp; imports</div></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:#FDEEE2;display:flex;align-items:center;justify-content:center;flex:0 0 30px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 7 9 18l-5-5" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:14px;font-weight:600;color:#2A251E">Smart AI scan from any photo or link</div></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:#FDEEE2;display:flex;align-items:center;justify-content:center;flex:0 0 30px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 7 9 18l-5-5" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:14px;font-weight:600;color:#2A251E">Unlimited shopping lists &amp; collections</div></div>
+              <div style="display:flex;align-items:center;gap:12px"><div style="width:30px;height:30px;border-radius:9px;background:#FDEEE2;display:flex;align-items:center;justify-content:center;flex:0 0 30px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M20 7 9 18l-5-5" stroke="#F26A1B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div style="font-size:14px;font-weight:600;color:#2A251E">Ad-free, sync across devices</div></div>
+            </div>
+            <div style="margin-top:20px;display:flex;gap:11px">
+              <div class="rs-tap" onClick="{{ selectYear }}" style="flex:1;position:relative;border:2px solid {{ yearBorder }};border-radius:16px;padding:14px 12px;background:{{ yearBg }}">
+                <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#F26A1B;color:#fff;font-size:9.5px;font-weight:800;padding:3px 9px;border-radius:100px;white-space:nowrap">SAVE 40%</div>
+                <div style="font-size:12.5px;font-weight:700;color:#8C8578">Yearly</div>
+                <div style="margin-top:4px;font-size:20px;font-weight:800">$29.99</div>
+                <div style="font-size:11.5px;color:#9A9184;margin-top:1px">$2.50 / mo</div>
+              </div>
+              <div class="rs-tap" onClick="{{ selectMonth }}" style="flex:1;border:2px solid {{ monthBorder }};border-radius:16px;padding:14px 12px;background:{{ monthBg }}">
+                <div style="font-size:12.5px;font-weight:700;color:#8C8578">Monthly</div>
+                <div style="margin-top:4px;font-size:20px;font-weight:800">$4.99</div>
+                <div style="font-size:11.5px;color:#9A9184;margin-top:1px">billed monthly</div>
+              </div>
+            </div>
+          </div>
+          <div style="flex:1"></div>
+          <div class="rs-tap" onClick="{{ goHome }}" style="margin-top:20px;background:#17130E;border-radius:100px;height:56px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px -12px rgba(20,15,10,.5)"><span style="color:#fff;font-weight:700;font-size:16px">Start 7-day free trial</span></div>
+          <div style="margin-top:12px;text-align:center;font-size:11.5px;color:#9A9184;line-height:1.4">Then {{ planPrice }}. Cancel anytime · Restore purchase</div>
+        </div>
+      </div>
+      </sc-if>
+
+      <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:100px;background:{{ homeBarColor }};z-index:55"></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    screen: 'home',
+    scale: 1, metric: true,
+    checked: {}, shopChecked: {0:true,3:true},
+    cookStep: 0,
+    pasted: false,
+    parseText: 0,
+    timerSec: null, timerRunning: false, timerBase: null, timerLabel: '',
+    peek: false,
+    plan: 'year',
+  };
+
+  recipe = {
+    ingredients: [
+      { m:{a:4,u:'fillets'}, i:{a:4,u:'fillets'}, item:'salmon fillets', cat:'produce' },
+      { m:{a:30,u:'ml'}, i:{a:2,u:'tbsp'}, item:'olive oil', cat:'pantry' },
+      { m:{a:3,u:'cloves'}, i:{a:3,u:'cloves'}, item:'garlic, minced', cat:'produce' },
+      { m:{a:55,u:'g'}, i:{a:0.33,u:'cup'}, item:'sun-dried tomatoes', flag:true, cat:'pantry' },
+      { m:{a:240,u:'ml'}, i:{a:1,u:'cup'}, item:'heavy cream', cat:'pantry' },
+      { m:{a:90,u:'g'}, i:{a:3,u:'cups'}, item:'baby spinach', cat:'produce' },
+      { m:{a:50,u:'g'}, i:{a:0.5,u:'cup'}, item:'grated parmesan', cat:'pantry' },
+      { m:{a:30,u:'g'}, i:{a:2,u:'tbsp'}, item:'butter', cat:'pantry' },
+    ],
+    steps: [
+      { text:'Pat the salmon dry and season both sides with salt and cracked pepper.' },
+      { text:'Heat the olive oil and butter in a large skillet over medium-high. Sear the salmon 4–5 minutes per side until golden, then set aside.', timer:300, label:'Sear per side' },
+      { text:'In the same pan, sauté the garlic and sun-dried tomatoes for about a minute, until fragrant.' },
+      { text:'Pour in the heavy cream and bring to a gentle simmer for 3 minutes, stirring often.', timer:180, label:'Simmer the sauce' },
+      { text:'Stir in the parmesan until melted, then fold in the spinach and cook until just wilted.' },
+      { text:'Return the salmon to the pan, spoon the sauce over the top, and simmer 2 more minutes. Serve warm.' },
+    ],
+  };
+
+  fmt(n) {
+    if (n == null) return '';
+    const whole = Math.floor(n + 1e-6);
+    const frac = n - whole;
+    const map = [[0,''],[0.125,'⅛'],[0.25,'¼'],[0.333,'⅓'],[0.5,'½'],[0.667,'⅔'],[0.75,'¾'],[1,'']];
+    let best = map[0], bd = 1;
+    for (const m of map) { const d = Math.abs(frac - m[0]); if (d < bd) { bd = d; best = m; } }
+    if (best[0] === 1) return String(whole + 1);
+    if (whole === 0) return best[1] || String(Math.round(n * 10) / 10);
+    return best[1] ? whole + best[1] : String(whole);
+  }
+
+  go(s) { this.setState({ screen: s }); }
+
+  buildIngs(scope) {
+    const f = this.state.scale, metric = this.state.metric;
+    const key = scope === 'shop' ? 'shopChecked' : 'checked';
+    const map = scope === 'shop' ? this.state.shopChecked : this.state.checked;
+    return this.recipe.ingredients.map((ing, idx) => {
+      const u = metric ? ing.m : ing.i;
+      const raw = (u.u === 'cloves' || u.u === 'fillets') ? Math.max(1, Math.round(u.a * f)) : u.a * f;
+      const checked = !!map[idx];
+      return {
+        idx, item: ing.item, flag: !!ing.flag, unit: u.u, qty: this.fmt(raw), cat: ing.cat,
+        boxBorder: checked ? '#F26A1B' : '#D8CFBF',
+        boxBg: checked ? '#F26A1B' : 'transparent',
+        checkOpacity: checked ? 1 : 0,
+        rowOpacity: checked ? 0.42 : 1,
+        strike: checked ? 'line-through' : 'none',
+        toggle: () => this.setState(st => ({ [key]: { ...st[key], [idx]: !st[key][idx] } })),
+      };
+    });
+  }
+
+  startParse() {
+    this.go('parsing');
+    this.setState({ parseText: 0 });
+    const texts = 4;
+    let i = 0;
+    clearInterval(this._pt);
+    this._pt = setInterval(() => {
+      i++;
+      if (i >= texts) { clearInterval(this._pt); }
+      else this.setState({ parseText: i });
+    }, 620);
+    clearTimeout(this._pto);
+    this._pto = setTimeout(() => this.go('review'), 2650);
+  }
+
+  tickTimer() {
+    clearInterval(this._ti);
+    this._ti = setInterval(() => {
+      this.setState(st => {
+        if (st.timerSec == null || st.timerSec <= 0) { clearInterval(this._ti); return { timerRunning: false, timerSec: 0 }; }
+        return { timerSec: st.timerSec - 1 };
+      });
+    }, 1000);
+  }
+
+  toggleTimer() {
+    const step = this.recipe.steps[this.state.cookStep];
+    if (!step.timer) return;
+    if (this.state.timerRunning) { clearInterval(this._ti); this.setState({ timerRunning: false }); return; }
+    const sec = (this.state.timerSec == null || this.state.timerSec <= 0) ? step.timer : this.state.timerSec;
+    this.setState({ timerRunning: true, timerSec: sec, timerBase: step.timer });
+    this.tickTimer();
+  }
+
+  cookNext() {
+    clearInterval(this._ti);
+    if (this.state.cookStep >= this.recipe.steps.length - 1) { this.setState({ screen: 'done' }); return; }
+    this.setState(st => ({ cookStep: st.cookStep + 1, timerSec: null, timerRunning: false }));
+  }
+  cookBack() {
+    if (this.state.cookStep === 0) return;
+    clearInterval(this._ti);
+    this.setState(st => ({ cookStep: st.cookStep - 1, timerSec: null, timerRunning: false }));
+  }
+
+  componentWillUnmount() { clearInterval(this._pt); clearTimeout(this._pto); clearInterval(this._ti); }
+
+  renderVals() {
+    const s = this.state.screen;
+    const on = (n) => s === n;
+    const detailIngredients = this.buildIngs('detail');
+    const shopIngs = this.buildIngs('shop');
+    const shopDone = shopIngs.filter(x => this.state.shopChecked[x.idx]).length;
+    const shopTotal = shopIngs.length;
+    const step = this.recipe.steps[this.state.cookStep];
+    const total = this.recipe.steps.length;
+    const num = this.state.cookStep + 1;
+    const pct = Math.round((num / total) * 100);
+    const tsec = this.state.timerSec == null ? (step.timer || 0) : this.state.timerSec;
+    const mm = String(Math.floor(tsec / 60)).padStart(2, '0');
+    const ss = String(tsec % 60).padStart(2, '0');
+    const plan = this.state.plan;
+
+    return {
+      isHome: on('home'), isImport: on('importHub'), isPaste: on('pasteLink'),
+      isScan: on('scan'), isParsing: on('parsing'), isReview: on('review'),
+      isDetail: on('detail'), isCook: on('cook'), isDone: on('done'),
+      isShopping: on('shopping'), isPaywall: on('paywall'),
+
+      goHome: () => this.go('home'),
+      goImport: () => this.go('importHub'),
+      goPaste: () => this.go('pasteLink'),
+      goScan: () => this.go('scan'),
+      goDetail: () => this.go('detail'),
+      goShopping: () => this.go('shopping'),
+      goPaywall: () => this.go('paywall'),
+      startParse: () => this.startParse(),
+      startCook: () => { this.setState({ screen: 'cook', cookStep: 0, timerSec: null, timerRunning: false }); },
+      saveRecipe: () => this.go('detail'),
+
+      fillPaste: () => this.setState({ pasted: true }),
+      pasted: this.state.pasted,
+      pasteDisplay: this.state.pasted ? 'https://halfbakedharvest.com/creamy-tuscan-salmon/' : 'Paste or type a recipe link…',
+      pasteTextColor: this.state.pasted ? '#1A1712' : '#B7AE9F',
+      pasteBorder: this.state.pasted ? '#F26A1B' : '#ECE7DF',
+      importBtnBg: this.state.pasted ? '#17130E' : '#DCD5C9',
+      importBtnFg: this.state.pasted ? '#fff' : '#8C8578',
+
+      parsingText: ['Fetching the page…','Reading the ingredients…','Finding the steps…','Tidying it all up…'][this.state.parseText],
+
+      reviewIngredients: detailIngredients,
+      reviewSteps: this.recipe.steps.map((st, i) => ({ n: i + 1, text: st.text })),
+      detailIngredients, detailSteps: this.recipe.steps.map((st, i) => ({ n: i + 1, text: st.text })),
+
+      servingCount: Math.round(4 * this.state.scale),
+      s05bg: this.state.scale === 0.5 ? '#17130E' : 'transparent', s05fg: this.state.scale === 0.5 ? '#fff' : '#7A7266',
+      s1bg: this.state.scale === 1 ? '#17130E' : 'transparent', s1fg: this.state.scale === 1 ? '#fff' : '#7A7266',
+      s2bg: this.state.scale === 2 ? '#17130E' : 'transparent', s2fg: this.state.scale === 2 ? '#fff' : '#7A7266',
+      setScaleHalf: () => this.setState({ scale: 0.5 }),
+      setScale1: () => this.setState({ scale: 1 }),
+      setScale2: () => this.setState({ scale: 2 }),
+      toggleMetric: () => this.setState(st => ({ metric: !st.metric })),
+      unitLabel: this.state.metric ? 'Switch to imperial' : 'Switch to metric',
+
+      setMetricTrue: () => this.setState({ metric: true }),
+      setMetricFalse: () => this.setState({ metric: false }),
+      metricOnBg: this.state.metric ? '#fff' : 'transparent', metricOnFg: this.state.metric ? '#17130E' : '#8C8578',
+      imperialOnBg: !this.state.metric ? '#fff' : 'transparent', imperialOnFg: !this.state.metric ? '#17130E' : '#8C8578',
+
+      cookNum: num, cookTotal: total, cookPct: pct, cookBar: pct + '%',
+      cookText: step.text,
+      cookNextLabel: num === total ? 'Finish cooking' : 'Next step',
+      backOpacity: this.state.cookStep === 0 ? 0.4 : 1,
+      cookNext: () => this.cookNext(), cookBack: () => this.cookBack(),
+      hasTimer: !!step.timer,
+      timerDisplay: mm + ':' + ss,
+      timerLabel: this.state.timerRunning ? 'Tap to pause' : (this.state.timerSec > 0 ? 'Tap to resume' : (step.label || 'Tap to start')),
+      toggleTimer: () => this.toggleTimer(),
+      peekIngredients: () => this.setState(st => ({ peek: !st.peek })),
+      peekHeight: this.state.peek ? '150px' : '0px',
+      peekRot: this.state.peek ? '180deg' : '0deg',
+
+      shopProduce: shopIngs.filter(x => x.cat === 'produce'),
+      shopPantry: shopIngs.filter(x => x.cat === 'pantry'),
+      shopDone, shopTotal, shopRemaining: shopTotal - shopDone,
+      shopDash: 113 - (113 * shopDone / shopTotal),
+
+      selectYear: () => this.setState({ plan: 'year' }),
+      selectMonth: () => this.setState({ plan: 'month' }),
+      yearBorder: plan === 'year' ? '#F26A1B' : '#ECE7DF', yearBg: plan === 'year' ? '#FFF8F1' : '#fff',
+      monthBorder: plan === 'month' ? '#F26A1B' : '#ECE7DF', monthBg: plan === 'month' ? '#FFF8F1' : '#fff',
+      planPrice: plan === 'year' ? '$29.99/year' : '$4.99/month',
+
+      homeBarColor: (on('scan') || on('paywall')) ? 'rgba(255,255,255,.85)' : 'rgba(20,18,16,.85)',
+    };
+  }
+}
+</script>
+</body>
+</html>
